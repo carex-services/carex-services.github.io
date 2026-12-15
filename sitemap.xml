@@ -19,30 +19,6 @@
     <priority>0.8</priority>
   </url>
 
-  <url>
-    <loc>https://carex.services/services.html</loc>
-    <lastmod>2025-09-18</lastmod>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://carex.services/contact.html</loc>
-    <lastmod>2025-09-18</lastmod>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://carex.services/faq.html</loc>
-    <lastmod>2025-09-18</lastmod>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://carex.services/testimonials.html</loc>
-    <lastmod>2025-09-18</lastmod>
-    <priority>0.6</priority>
-  </url>
-
   <!-- PDF -->
   <url>
     <loc>https://carex.services/assets/files/careX-brochure.pdf</loc>

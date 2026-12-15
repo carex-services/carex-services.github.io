@@ -31,7 +31,14 @@
     document.querySelector('body').classList.toggle('mobile-nav-active');
     mobileNavToggleBtn.classList.toggle('bi-list');
     mobileNavToggleBtn.classList.toggle('bi-x');
+    mobileNavToggleBtn.setAttribute('aria-expanded', document.body.classList.contains('mobile-nav-active'));
   }
+  mobileNavToggleBtn.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      mobileNavToogle();
+    }
+  });
   mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
 
   /**
@@ -105,9 +112,11 @@
   /**
    * Initiate glightbox
    */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
-  });
+  if (typeof GLightbox !== 'undefined') {
+    GLightbox({
+      selector: '.glightbox'
+    });
+  }
 
   /**
    * Frequently Asked Questions Toggle
@@ -135,7 +144,19 @@
     });
   }
 
-  window.addEventListener("load", initSwiper);
+  /* Load the slider files only when a slider is actually showing on the page */
+  window.addEventListener("load", function() {
+    const visible = [...document.querySelectorAll(".init-swiper")].some(el => el.offsetParent !== null);
+    if (!visible) return;
+    if (typeof Swiper !== "undefined") return initSwiper();
+    const style = document.createElement("link");
+    style.rel = "stylesheet";
+    style.href = "assets/vendor/swiper/swiper-bundle.min.css";
+    const script = document.createElement("script");
+    script.src = "assets/vendor/swiper/swiper-bundle.min.js";
+    script.onload = initSwiper;
+    document.head.append(style, script);
+  });
 
   /**
    * Correct scrolling position upon page load for URLs containing hash links.

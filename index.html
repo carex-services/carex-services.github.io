@@ -10,30 +10,40 @@
   <meta name="description" content="CAREx Nursing Agency provides professional skilled nursing services with compassionate, reliable, and personalized care for individuals and families. Serving clients with expertise and dedication.">
   <meta name="keywords" content="skilled nursing, nursing agency, home healthcare, professional caregivers, CAREx Nursing Agency, nursing services, healthcare support">
 
+  <link rel="canonical" href="https://carex.services/">
+
   <!-- Favicons -->
   <link href="assets/img/favicon.ico" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="assets/fonts/nunito-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+  <link href="assets/fonts/roboto-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+  <link href="assets/css/fonts.css" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BCQN9MD6RK"></script>
+  <!-- Google Analytics: loads on the first tap, scroll or key press, or 4 seconds after the page opens -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-BCQN9MD6RK');
+    (function () {
+      var events = ['pointerdown', 'scroll', 'keydown', 'touchstart'], loaded = false;
+      function loadAnalytics() {
+        if (loaded) return;
+        loaded = true;
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-BCQN9MD6RK';
+        document.head.appendChild(s);
+      }
+      events.forEach(function (e) { window.addEventListener(e, loadAnalytics, { once: true, passive: true }); });
+      window.addEventListener('load', function () { setTimeout(loadAnalytics, 4000); });
+    })();
   </script>
 
   <!-- Main CSS File -->
@@ -47,7 +57,7 @@
 
     <a href="index.html" class="d-flex align-items-center d-none d-md-flex" title="CAREx Nursing Agency – Skilled Nursing in the Twin Cities">
       <!-- Logo -->
-      <img 
+      <img width="104" height="52"
           src="assets/img/careXlogo.png" 
           alt="CAREx Nursing Agency – Skilled Nursing Services" 
           style="height:50px; width:auto;" 
@@ -58,9 +68,9 @@
 
       <!-- Text container -->
       <div>
-        <h1 class="mb-0" style="font-size:1.25rem;">
+        <p class="header-title mb-0">
           <strong>Nursing Agency</strong>
-        </h1>
+        </p>
         <p class="mb-0 text-muted" style="font-weight: normal; font-size: 0.9rem;">
           Serving Twin Cities & Nearby Communities
         </p>
@@ -69,12 +79,18 @@
 
 
 
+    <!-- Phone header: logo and call button (hidden on larger screens) -->
+    <a href="index.html" class="mobile-logo d-md-none" title="CAREx Nursing Agency">
+      <img width="104" height="52" src="assets/img/careXlogo.png" alt="CAREx Nursing Agency">
+    </a>
+    <a href="tel:+15075732516" class="btn-call d-md-none"><i class="bi bi-telephone-fill" aria-hidden="true"></i> Call</a>
+
     <nav id="navmenu" class="navmenu ms-5" aria-label="Main Navigation">
       <ul>
         <li><a href="index.html#hero" class="active" title="Home – CAREx Nursing Agency Skilled Nursing Services">Home</a></li>
         <li><a href="index.html#about" title="About CAREx Nursing Agency – Our Mission and Services">About</a></li>
         <li><a href="index.html#services" title="Skilled Nursing Services by CAREx Nursing Agency">Services</a></li>
-        <li><a href="index.html#features" title="Features of CAREx Nursing Agency – Why Choose Us">Features</a></li>
+        <li><a href="index.html#why-choose-us" title="Features of CAREx Nursing Agency – Why Choose Us">Features</a></li>
         <li><a href="brochure.html" title="Download CAREx Nursing Agency Brochure">Brochure</a></li>
         <!-- Dropdown structure ready for future use
         <li class="dropdown"><a href="#" title="More Options"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
@@ -95,11 +111,11 @@
         <li><a href="index.html#contact">Contact</a></li>
         <!-- <li><a href="index.html#contact" title="Contact CAREx Nursing Agency – Get in Touch">Contact</a></li> -->
       </ul>
-      <i class="mobile-nav-toggle d-xl-none bi bi-list" aria-label="Toggle Navigation Menu"></i>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list" role="button" tabindex="0" aria-label="Open or close the menu" aria-expanded="false"></i>
     </nav>
 
 
-      <a class="btn-assisted d-none d-md-flex" href="https://blossomhill.life/" target="_blank">Assisted Living</a>
+      <a class="btn-assisted d-none d-md-flex" href="https://blossomhill.life/" target="_blank" rel="noopener">Assisted Living</a>
 
     </div>
   </header>
@@ -109,29 +125,34 @@
   <!-- Hero Section -->
   <section id="hero" class="hero section">
     <div class="hero-bg">
-      <img src="assets/img/background-img-01.jpg" 
+      <img width="1920" height="1280" src="assets/img/background-img-01.webp" 
            alt="Compassionate home care and skilled nursing services by CAREx Nursing Agency">
     </div>
     <div class="container text-center">
       <div class="d-flex flex-column justify-content-center align-items-center">
         
         <!-- Logo with descriptive alt -->
-        <img src="assets/img/careX_trans.png" 
+        <img width="1000" height="497" src="assets/img/careX_trans.webp" srcset="assets/img/careX_trans-small.webp 500w, assets/img/careX_trans.webp 1000w" sizes="(max-width: 540px) 92vw, 500px" fetchpriority="high" 
              alt="CAREx Nursing Agency Logo – Skilled Nursing & Waiver Services" 
-             data-aos="fade-up" class="welcome-img">
+             class="welcome-img">
         
         <!-- Main headline with SEO keywords -->
-        <h1 data-aos="fade-up">Your care, Your way,</h1>
-        <h1 data-aos="fade-up"><span>Always</span></h1>
+        <h1>Your care, Your way,<br><span>Always</span></h1>
         
         <!-- Subheadline emphasizing services -->
-        <p data-aos="fade-up" data-aos-delay="100">
+        <p>
           Providing <strong>Skilled Nursing</strong> and <strong> Home & Community-Based Services</strong>
         </p>
         
         <!-- Call to action buttons -->
-        <div class="d-flex mt-5 mb-5" data-aos="fade-up" data-aos-delay="200">
-          <a href="assets/files/careX-brochure.pdf"  class="btn-get-started" title="Download CAREx Nursing Agency Brochure" target="_blank" download>
+        <div class="hero-buttons mt-4 mb-5">
+          <a href="tel:+15075732516" class="btn-get-started" title="Call CAREx Nursing Agency">
+            <i class="bi bi-telephone-fill" aria-hidden="true"></i> Call Now
+          </a>
+          <a href="#request-visit" class="btn-get-started" title="Request a nurse visit from CAREx Nursing Agency">
+            Request a Nurse Visit
+          </a>
+          <a href="assets/files/careX-brochure.pdf" class="btn-brochure" title="Download CAREx Nursing Agency Brochure" target="_blank" download>
             Download Brochure
           </a>
           <!-- Optional Video Button -->
@@ -139,10 +160,9 @@
         </div>
 
         <!-- Hero illustration with descriptive alt -->
-        <img src="assets/img/banner_img.png" 
+        <img width="1200" height="1029" src="assets/img/banner_img.webp" srcset="assets/img/banner_img-small.webp 720w, assets/img/banner_img.webp 1200w" sizes="(max-width: 640px) 92vw, 600px" 
              class="img-fluid hero-img" 
-             alt="CAREx Nursing Agency providing professional home care and skilled nursing" 
-             data-aos="zoom-out" data-aos-delay="300">
+             alt="CAREx Nursing Agency providing professional home care and skilled nursing" >
       </div>
     </div>
     </section><!-- /Hero Section -->
@@ -154,14 +174,11 @@
 
           <div class="col-xl-4 col-lg-6" data-aos="fade-up" data-aos-delay="100">
             <div class="service-item d-flex">
-              <div class="icon flex-shrink-0" aria-label="Skilled Nursing and Clinical Excellence"><i class="bi bi-briefcase"></i></div>
+              <div class="icon flex-shrink-0" aria-hidden="true"><i class="bi bi-briefcase"></i></div>
               <div>
-                <h4 class="title">
-                  <a 
-                  title="Quality of Care & Clinical Excellence at CAREx Nursing Agency">
-                    Quality of Care & Clinical Excellence
-                  </a>
-                </h4>
+                <h2 class="title">
+                  Quality of Care & Clinical Excellence
+                </h2>
                 <p class="description">
                   CAREx Nursing Agency provides skilled nursing services with a focus on clinical accuracy, safety, and evidence-based practices to ensure the best outcomes for every patient.
                 </p>
@@ -171,14 +188,11 @@
 
           <div class="col-xl-4 col-lg-6" data-aos="fade-up" data-aos-delay="200">
             <div class="service-item d-flex">
-              <div class="icon flex-shrink-0" aria-label="Regulatory Compliance and Documentation"><i class="bi bi-card-checklist"></i></div>
+              <div class="icon flex-shrink-0" aria-hidden="true"><i class="bi bi-card-checklist"></i></div>
               <div>
-                <h4 class="title">
-                  <a 
-                  title="Regulatory Compliance & Documentation Services">
-                    Regulatory Compliance & Documentation
-                  </a>
-                </h4>
+                <h2 class="title">
+                  Regulatory Compliance & Documentation
+                </h2>
                 <p class="description">
                   Our team follows all state and federal regulations, maintaining precise documentation to meet healthcare standards and support smooth billing processes.
                 </p>
@@ -188,14 +202,11 @@
 
           <div class="col-xl-4 col-lg-6" data-aos="fade-up" data-aos-delay="300">
             <div class="service-item d-flex">
-              <div class="icon flex-shrink-0" aria-label="Patient and Family-Centered Care"><i class="bi bi-bar-chart"></i></div>
+              <div class="icon flex-shrink-0" aria-hidden="true"><i class="bi bi-bar-chart"></i></div>
               <div>
-                <h4 class="title">
-                  <a 
-                  title="Patient & Family-Centered Care at CAREx Nursing Agency">
-                    Patient & Family-Centered Service
-                  </a>
-                </h4>
+                <h2 class="title">
+                  Patient & Family-Centered Service
+                </h2>
                 <p class="description">
                   We create personalized care plans and prioritize open communication, treating every patient with dignity while supporting their families throughout the care journey.
                 </p>
@@ -228,7 +239,7 @@
           <div class="col-lg-6 about-images" data-aos="fade-up" data-aos-delay="200">
             <div class="row gy-4">
               <div class="col-lg-10">
-                <img src="assets/img/about-img.png" 
+                <img loading="lazy" width="1200" height="1200" src="assets/img/about-img.webp" 
                     class="img-fluid" 
                     alt="CAREx Nursing Agency team providing skilled nursing and home care services">
               </div>
@@ -351,8 +362,8 @@
 
           <ul class="nav nav-tabs" id="featuresTabs" role="tablist" data-aos="fade-up" data-aos-delay="100">
             <li class="nav-item" role="presentation">
-              <a class="nav-link active show" id="feature1-tab" data-bs-toggle="tab" data-bs-target="#features-tab-1" role="tab" aria-controls="features-tab-1" aria-selected="true">
-                <i class="bi bi-binoculars" aria-label="Compassionate Skilled Nursing Care"></i>
+              <a class="nav-link active show" id="feature1-tab" href="#features-tab-1" data-bs-toggle="tab" data-bs-target="#features-tab-1" role="tab" aria-controls="features-tab-1" aria-selected="true">
+                <i class="bi bi-binoculars" aria-hidden="true"></i>
                 <div>
                   <h4 class="d-none d-lg-block">Compassionate Skilled Nursing Care</h4>
                   <p>
@@ -363,8 +374,8 @@
             </li>
 
             <li class="nav-item" role="presentation">
-              <a class="nav-link" id="feature2-tab" data-bs-toggle="tab" data-bs-target="#features-tab-2" role="tab" aria-controls="features-tab-2" aria-selected="false">
-                <i class="bi bi-box-seam" aria-label="Personalized Care Plans"></i>
+              <a class="nav-link" id="feature2-tab" href="#features-tab-2" data-bs-toggle="tab" data-bs-target="#features-tab-2" role="tab" aria-controls="features-tab-2" aria-selected="false">
+                <i class="bi bi-box-seam" aria-hidden="true"></i>
                 <div>
                   <h4 class="d-none d-lg-block">Personalized Care Plans</h4>
                   <p>
@@ -375,8 +386,8 @@
             </li>
 
             <li class="nav-item" role="presentation">
-              <a class="nav-link" id="feature3-tab" data-bs-toggle="tab" data-bs-target="#features-tab-3" role="tab" aria-controls="features-tab-3" aria-selected="false">
-                <i class="bi bi-brightness-high" aria-label="Trusted Team & Support"></i>
+              <a class="nav-link" id="feature3-tab" href="#features-tab-3" data-bs-toggle="tab" data-bs-target="#features-tab-3" role="tab" aria-controls="features-tab-3" aria-selected="false">
+                <i class="bi bi-brightness-high" aria-hidden="true"></i>
                 <div>
                   <h4 class="d-none d-lg-block">Trusted Team & Support</h4>
                   <p>
@@ -394,19 +405,19 @@
       <div class="tab-content" data-aos="fade-up" data-aos-delay="200">
 
         <div class="tab-pane fade active show" id="features-tab-1" role="tabpanel" aria-labelledby="feature1-tab">
-          <img src="assets/img/feature-2.png" 
+          <img loading="lazy" width="1200" height="1336" src="assets/img/feature-2.webp" 
               alt="Compassionate skilled nursing care provided by CAREx Nursing Agency" 
               class="img-fluid">
         </div><!-- End Tab Content Item -->
 
         <div class="tab-pane fade" id="features-tab-2" role="tabpanel" aria-labelledby="feature2-tab">
-          <img src="assets/img/feature-1.png" 
+          <img loading="lazy" width="1200" height="1336" src="assets/img/feature-1.webp" 
               alt="Personalized care plans tailored to each patient by CAREx Nursing Agency" 
               class="img-fluid">
         </div><!-- End Tab Content Item -->
 
         <div class="tab-pane fade" id="features-tab-3" role="tabpanel" aria-labelledby="feature3-tab">
-          <img src="assets/img/feature-3.png" 
+          <img loading="lazy" width="1200" height="1336" src="assets/img/feature-3.webp" 
               alt="Trusted team and professional support by CAREx Nursing Agency" 
               class="img-fluid">
         </div><!-- End Tab Content Item -->
@@ -415,7 +426,7 @@
     </div>
 
     <!-- Services Section -->
-    <section id="services" class="services section light-background">
+    <section id="nursing-services" class="services section light-background">
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
@@ -505,7 +516,7 @@
         <!-- Step 1 -->
         <div class="row gy-4 justify-content-between features-item">
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <img src="assets/img/STEP-1.png" class="img-fluid" alt="Step 1: Initial Contact and Scheduling with CAREx Nursing Agency" style="max-width:400px; width:100%; height:auto;">
+            <img loading="lazy" width="1000" height="1113" src="assets/img/STEP-1.webp" class="img-fluid" alt="Step 1: Initial Contact and Scheduling with CAREx Nursing Agency" style="max-width:400px; width:100%; height:auto;">
           </div>
           <div class="col-lg-5 d-flex align-items-center" data-aos="fade-up" data-aos-delay="200">
             <div class="content">
@@ -528,14 +539,14 @@
             </div>
           </div>
           <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-up" data-aos-delay="200">
-            <img src="assets/img/step-2.png" class="img-fluid" alt="Step 2: Comprehensive Assessment by CAREx Nursing Agency" style="max-width:400px; width:100%; height:auto;">
+            <img loading="lazy" width="1000" height="1113" src="assets/img/step-2.webp" class="img-fluid" alt="Step 2: Comprehensive Assessment by CAREx Nursing Agency" style="max-width:400px; width:100%; height:auto;">
           </div>
         </div><!-- End Step 2 -->
 
         <!-- Step 3 -->
         <div class="row gy-4 justify-content-between features-item">
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <img src="assets/img/step-3.png" class="img-fluid" alt="Step 3: Personalized Care Plan created by CAREx Nursing Agency" style="max-width:400px; width:100%; height:auto;">
+            <img loading="lazy" width="1000" height="1113" src="assets/img/step-3.webp" class="img-fluid" alt="Step 3: Personalized Care Plan created by CAREx Nursing Agency" style="max-width:400px; width:100%; height:auto;">
           </div>
           <div class="col-lg-5 d-flex align-items-center" data-aos="fade-up" data-aos-delay="200">
             <div class="content">
@@ -558,14 +569,14 @@
             </div>
           </div>
           <div class="col-lg-6 order-1 order-lg-2" data-aos="fade-up" data-aos-delay="200">
-            <img src="assets/img/step-4.png" class="img-fluid" alt="Step 4: Care Team Matching by CAREx Nursing Agency" style="max-width:500px; width:100%; height:auto;">
+            <img loading="lazy" width="1000" height="1113" src="assets/img/step-4.webp" class="img-fluid" alt="Step 4: Care Team Matching by CAREx Nursing Agency" style="max-width:500px; width:100%; height:auto;">
           </div>
         </div><!-- End Step 4 -->
 
         <!-- Step 5 -->
         <div class="row gy-4 justify-content-between features-item">
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-            <img src="assets/img/step-5.png" class="img-fluid" alt="Step 5: Ongoing Care and Support provided by CAREx Nursing Agency" style="max-width:500px; width:100%; height:auto;">
+            <img loading="lazy" width="1000" height="1113" src="assets/img/step-5.webp" class="img-fluid" alt="Step 5: Ongoing Care and Support provided by CAREx Nursing Agency" style="max-width:500px; width:100%; height:auto;">
           </div>
           <div class="col-lg-5 d-flex align-items-center" data-aos="fade-up" data-aos-delay="200">
             <div class="content">
@@ -633,7 +644,7 @@
 
           <!-- Image -->
           <div class="features-image col-lg-5 order-1 order-lg-2" data-aos="fade-up" data-aos-delay="200">
-            <img src="assets/img/features-3.jpg" alt="Skilled nursing and home care services provided by CAREx Nursing Agency" class="img-fluid">
+            <img loading="lazy" width="800" height="600" src="assets/img/features-3.jpg" alt="Skilled nursing and home care services provided by CAREx Nursing Agency" class="img-fluid">
           </div>
 
         </div>
@@ -723,7 +734,7 @@
 
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
-        <h1>FAQ</h1>
+        <p class="section-label">FAQ</p>
         <h2>Frequently Asked Questions About Our Skilled Nursing Services</h2>
       </div><!-- End Section Title -->
 
@@ -854,7 +865,7 @@
                   “The nurses at Care X Nursing provided exceptional care for my father after his surgery. They were attentive, professional, and made sure he felt comfortable every step of the way.”
                 </p>
                 <div class="profile mt-auto">
-                  <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="Client Testimonial">
+                  <img loading="lazy" src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img" alt="Client Testimonial">
                   <h3>Mary Thompson</h3>
                   <h4>Daughter of Patient</h4>
                 </div>
@@ -871,7 +882,7 @@
                   “Care X Nursing’s team is highly professional and compassionate. Their personalized care plan helped my mother manage her chronic condition safely at home.”
                 </p>
                 <div class="profile mt-auto">
-                  <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="Client Testimonial">
+                  <img loading="lazy" src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img" alt="Client Testimonial">
                   <h3>James Wilson</h3>
                   <h4>Son of Patient</h4>
                 </div>
@@ -888,7 +899,7 @@
                   “From scheduling to ongoing care, everything was seamless. The nurses were knowledgeable, friendly, and ensured my father’s recovery went smoothly.”
                 </p>
                 <div class="profile mt-auto">
-                  <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="Client Testimonial">
+                  <img loading="lazy" src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img" alt="Client Testimonial">
                   <h3>Linda Garcia</h3>
                   <h4>Caregiver</h4>
                 </div>
@@ -910,31 +921,16 @@
 
     </section>
 
-    <!-- Include Swiper JS if not already -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
-
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const swiperContainers = document.querySelectorAll('.init-swiper');
-        swiperContainers.forEach(container => {
-          const config = JSON.parse(container.querySelector('.swiper-config').textContent);
-          new Swiper(container, config);
-        });
-      });
-    </script>
-
-
 <!-- Contact Section -->
 <section id="contact" class="contact section">
 
   <!-- Section Title -->
   <div class="container section-title" data-aos="fade-up">
-    <h1>Contact</h1>
+    <p class="section-label">Contact</p>
     <h2>We’re Here to Answer Your Questions and Support Your Needs</h2>
   </div><!-- End Section Title -->
 
-  <div class="container" data-aos="fade-up" data-aos-delay="100">
+  <div class="container">
 
     <div class="row gy-4 justify-content-center">
 
@@ -969,7 +965,7 @@
 
         <div class="row gy-4 mt-1">
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
-            <iframe 
+            <iframe title="Map showing 6765 Buckingham Road, Woodbury, MN 55125"
               src="https://www.google.com/maps?q=6765+Buckingham+Rd,+Woodbury,+MN+55125&output=embed" 
               frameborder="0" 
               style="border:0; width: 100%; height: 400px;" 
@@ -979,28 +975,28 @@
             </iframe>
           </div><!-- End Google Maps -->
 
-          <div class="col-lg-6">
+          <div id="request-visit" class="col-lg-6">
           <form id="contact-form" action="https://formspree.io/f/mvgbnnwa" method="POST" class="php-email-form" data-aos="fade-up" data-aos-delay="400">
             <div class="row gy-4">
 
               <div class="col-md-6">
-                <input type="text" name="name" class="form-control" placeholder="First and Last Name" required>
+                <input type="text" name="name" class="form-control" placeholder="First and Last Name" aria-label="First and Last Name" required>
               </div>
 
               <div class="col-md-6">
-                <input type="email" name="email" class="form-control" placeholder="Your Email" required>
+                <input type="email" name="email" class="form-control" placeholder="Your Email" aria-label="Your Email" required>
               </div>
 
               <div class="col-md-12">
-                <input type="text" name="subject" class="form-control" placeholder="Subject" required>
+                <input type="text" name="subject" class="form-control" placeholder="Subject" aria-label="Subject" required>
               </div>
 
               <div class="col-md-12">
-                <textarea name="message" class="form-control" rows="6" placeholder="Message" required></textarea>
+                <textarea name="message" class="form-control" rows="6" placeholder="Message" aria-label="Message" required></textarea>
               </div>
 
               <div class="col-md-12 text-center">
-                <div id="form-status"></div>
+                <div id="form-status" role="status"></div>
                 <button type="submit">Send Message</button>
               </div>
 
@@ -1054,7 +1050,7 @@
         <!-- About & Contact -->
         <div class="col-lg-4 col-md-6 footer-about">
           <a href="index.html" class="logo d-flex align-items-center mb-3">
-            <img src="assets/img/careXlogo.png" alt="CAREx Nursing Agency – Skilled Nursing Services" style="height:50px; width:auto;" class="me-3">
+            <img width="104" height="52" src="assets/img/careXlogo.png" alt="CAREx Nursing Agency – Skilled Nursing Services" style="height:50px; width:auto;" class="me-3">
           </a>
           <div class="footer-contact pt-3">
             <p>6765 Buckingham Road</p>
@@ -1074,11 +1070,11 @@
 
         <!-- Useful Links -->
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Useful Links</h4>
+          <h2 class="footer-heading">Useful Links</h2>
           <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About us</a></li>
-            <li><a href="#">Services</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About us</a></li>
+            <li><a href="index.html#services">Services</a></li>
             <li><a href="#">Terms of service</a></li>
             <li><a href="#">Privacy policy</a></li>
           </ul>
@@ -1086,7 +1082,7 @@
 
         <!-- Office Hours -->
         <div class="col-lg-3 col-md-6 footer-hours">
-          <h4>Office Hours</h4>
+          <h2 class="footer-heading">Office Hours</h2>
           <ul>
             <li><strong>Monday:</strong> 9:00 AM – 5:00 PM</li>
             <li><strong>Tuesday:</strong> 9:00 AM – 5:00 PM</li>
@@ -1131,20 +1127,14 @@
 
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
+  <a href="#" id="scroll-top" aria-label="Back to top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
   <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script defer src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script defer src="assets/vendor/aos/aos.js"></script>
 
   <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
+  <script defer src="assets/js/main.js"></script>
 
 </body>
 

@@ -4,25 +4,22 @@
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>CAREx Nursing Agency -Skilled Nursing </title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
+  <title>Brochure – CAREx Nursing Agency</title>
+  <meta name="description" content="View or download the CAREx Nursing Agency brochure: skilled nursing and home care services in the Twin Cities and nearby communities.">
+  <link rel="canonical" href="https://carex.services/brochure.html">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.ico" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
 
   <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="assets/fonts/nunito-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+  <link href="assets/fonts/roboto-normal.woff2" rel="preload" as="font" type="font/woff2" crossorigin>
+  <link href="assets/css/fonts.css" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
   <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
@@ -34,6 +31,26 @@
   * Author: BootstrapMade.com
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
+    <style>
+        .brochure-container {
+            text-align: center;
+            width: 100%;
+        }
+
+        .brochure-image-container {
+            perspective: 1000px; /* Creates a 3D depth effect */
+            display: inline-block;
+        }
+
+        .brochure-image {
+            width: 90vw; /* Make it fill most of the page */
+            max-width: 900px; /* Limit max width for larger screens */
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6); /* Darker shadow */
+            transition: transform 0.1s ease-out, box-shadow 0.2s ease-out;
+        }
+    </style>
 </head>
 
 <body class="starter-page-page">
@@ -43,7 +60,7 @@
 
     <a href="index.html" class="d-flex align-items-center d-none d-md-flex" title="CAREx Nursing Agency – Skilled Nursing & 245D Services in the Twin Cities">
       <!-- Logo -->
-      <img 
+      <img width="104" height="52"
           src="assets/img/careXlogo.png" 
           alt="CAREx Nursing Agency – Skilled Nursing Services" 
           style="height:50px; width:auto;" 
@@ -54,9 +71,9 @@
 
       <!-- Text container -->
       <div>
-        <h1 class="mb-0" style="font-size:1.25rem;">
+        <p class="header-title mb-0">
           <strong>Nursing Agency – Nursing & 245D Services</strong>
-        </h1>
+        </p>
         <p class="mb-0 text-muted" style="font-weight: normal; font-size: 0.9rem;">
           Serving Twin Cities & Nearby Communities
         </p>
@@ -65,12 +82,18 @@
 
 
 
-      <nav id="navmenu" class="navmenu ms-5">
+      <!-- Phone header: logo and call button (hidden on larger screens) -->
+    <a href="index.html" class="mobile-logo d-md-none" title="CAREx Nursing Agency">
+      <img width="104" height="52" src="assets/img/careXlogo.png" alt="CAREx Nursing Agency">
+    </a>
+    <a href="tel:+15075732516" class="btn-call d-md-none"><i class="bi bi-telephone-fill" aria-hidden="true"></i> Call</a>
+
+    <nav id="navmenu" class="navmenu ms-5">
         <ul>
           <li><a href="index.html#hero" class="active">Home</a></li>
           <li><a href="index.html#about">About</a></li>
           <li><a href="index.html#services">Services</a></li>
-          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#why-choose-us">Features</a></li>
           <li><a href="brochure.html">Brochure</a></li>
           <!-- <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
             <ul>
@@ -88,10 +111,10 @@
           </li> -->
           <li><a href="index.html#contact">Contact</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list" role="button" tabindex="0" aria-label="Open or close the menu" aria-expanded="false"></i>
       </nav>
 
-      <a class="btn-assisted d-none d-md-flex" href="https://blossomhill.life/" target="_blank">Assisted Living</a>
+      <a class="btn-assisted d-none d-md-flex" href="https://blossomhill.life/" target="_blank" rel="noopener">Assisted Living</a>
 
     </div>
   </header>
@@ -118,7 +141,7 @@
     <div class="brochure-container d-flex flex-column align-items-center py-5">
         <!-- Brochure Image -->
         <div class="brochure-image-container">
-            <img src="assets/img/careX-brochure.avif" 
+            <img width="3575" height="2825" fetchpriority="high" src="assets/img/careX-brochure.avif" 
                 alt="Brochure Preview" 
                 class="brochure-image img-fluid shadow rounded">
         </div>
@@ -144,26 +167,6 @@
     }
     </script>
 
-    <style>
-        .brochure-container {
-            text-align: center;
-            width: 100%;
-        }
-
-        .brochure-image-container {
-            perspective: 1000px; /* Creates a 3D depth effect */
-            display: inline-block;
-        }
-
-        .brochure-image {
-            width: 90vw; /* Make it fill most of the page */
-            max-width: 900px; /* Limit max width for larger screens */
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.6); /* Darker shadow */
-            transition: transform 0.1s ease-out, box-shadow 0.2s ease-out;
-        }
-    </style>
 
     <script>
         document.addEventListener("DOMContentLoaded", function () {
@@ -202,7 +205,7 @@
         <!-- About & Contact -->
         <div class="col-lg-4 col-md-6 footer-about">
           <a href="index.html" class="logo d-flex align-items-center mb-3">
-            <img src="assets/img/careXlogo.png" alt="CAREx Nursing Agency – Skilled Nursing Services" style="height:50px; width:auto;" class="me-3">
+            <img width="104" height="52" src="assets/img/careXlogo.png" alt="CAREx Nursing Agency – Skilled Nursing Services" style="height:50px; width:auto;" class="me-3">
           </a>
           <div class="footer-contact pt-3">
             <p>6765 Buckingham Road</p>
@@ -222,11 +225,11 @@
 
         <!-- Useful Links -->
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Useful Links</h4>
+          <h2 class="footer-heading">Useful Links</h2>
           <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About us</a></li>
-            <li><a href="#">Services</a></li>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About us</a></li>
+            <li><a href="index.html#services">Services</a></li>
             <li><a href="#">Terms of service</a></li>
             <li><a href="#">Privacy policy</a></li>
           </ul>
@@ -234,7 +237,7 @@
 
         <!-- Office Hours -->
         <div class="col-lg-3 col-md-6 footer-hours">
-          <h4>Office Hours</h4>
+          <h2 class="footer-heading">Office Hours</h2>
           <ul>
             <li><strong>Monday:</strong> 9:00 AM – 5:00 PM</li>
             <li><strong>Tuesday:</strong> 9:00 AM – 5:00 PM</li>
@@ -278,20 +281,14 @@
   </footer>
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
-
-  <!-- Preloader -->
-  <div id="preloader"></div>
+  <a href="#" id="scroll-top" aria-label="Back to top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
   <!-- Vendor JS Files -->
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script src="assets/vendor/php-email-form/validate.js"></script>
-  <script src="assets/vendor/aos/aos.js"></script>
-  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script defer src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script defer src="assets/vendor/aos/aos.js"></script>
 
   <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
+  <script defer src="assets/js/main.js"></script>
 
 </body>
 
