@@ -104,7 +104,8 @@
       duration: 600,
       easing: 'ease-in-out',
       once: true,
-      mirror: false
+      mirror: false,
+      disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
     });
   }
   window.addEventListener('load', aosInit);
@@ -197,5 +198,70 @@
   }
   window.addEventListener('load', navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
+
+  /**
+   * Referral and careers forms: check email and phone, then send
+   */
+  document.querySelectorAll('.ajax-form').forEach((form) => {
+    const note = form.querySelector('.form-note');
+    const email = form.elements['email'];
+    const phone = form.elements['phone'];
+    const digits = () => phone.value.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
+    const checkEmail = () => {
+      const ok = !email.value || /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(email.value.trim());
+      email.setCustomValidity(ok ? '' : 'Please enter a full email address, like name@example.com');
+    };
+    const checkPhone = () => {
+      const ok = !phone.value.trim() || (digits().length === 10 && !/[a-z]/i.test(phone.value));
+      phone.setCustomValidity(ok ? '' : 'Please enter a 10-digit phone number, like (651) 555-0123');
+    };
+    email.addEventListener('input', checkEmail);
+    phone.addEventListener('input', checkPhone);
+    phone.addEventListener('change', () => {
+      checkPhone();
+      if (phone.value.trim() && phone.validity.valid) {
+        phone.value = digits().replace(/(\d{3})(\d{3})(\d{4})/, '($1) $2-$3');
+      }
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const button = form.querySelector('button[type=submit]');
+      button.disabled = true;
+      note.textContent = 'Sending...';
+      try {
+        const response = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
+        if (!response.ok) throw new Error('not sent');
+        note.textContent = form.dataset.done;
+        form.reset();
+      } catch (err) {
+        note.textContent = 'That did not go through. Please try again, or call 507-573-2516.';
+      }
+      button.disabled = false;
+    });
+  });
+
+  /**
+   * Moving drawings: rest while off screen, and stop when the visitor presses Pause
+   */
+  if ('IntersectionObserver' in window) {
+    const watcher = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle('offscreen', !entry.isIntersecting));
+    }, { rootMargin: '100px' });
+    document.querySelectorAll('.scene').forEach((scene) => watcher.observe(scene));
+  }
+
+  const motionToggle = document.querySelector('.motion-toggle');
+  if (motionToggle) {
+    const setPaused = (paused) => {
+      document.body.classList.toggle('motion-paused', paused);
+      motionToggle.textContent = paused ? 'Play motion' : 'Pause motion';
+    };
+    try { setPaused(localStorage.getItem('motionPaused') === 'true'); } catch (err) { /* storage unavailable */ }
+    motionToggle.addEventListener('click', () => {
+      const paused = !document.body.classList.contains('motion-paused');
+      setPaused(paused);
+      try { localStorage.setItem('motionPaused', paused); } catch (err) { /* storage unavailable */ }
+    });
+  }
 
 })();

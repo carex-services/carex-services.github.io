@@ -8,6 +8,17 @@
   <meta name="description" content="View or download the CAREx Nursing Agency brochure: skilled nursing and home care services in the Twin Cities and nearby communities.">
   <link rel="canonical" href="https://carex.services/brochure.html">
 
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CAREx Nursing Agency">
+  <meta property="og:title" content="Brochure – CAREx Nursing Agency">
+  <meta property="og:description" content="View or download the CAREx Nursing Agency brochure.">
+  <meta property="og:url" content="https://carex.services/brochure.html">
+  <meta property="og:image" content="https://carex.services/assets/img/carex-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CAREx Nursing Agency. Your care, your way, always.">
+  <meta name="twitter:card" content="summary_large_image">
+
   <!-- Favicons -->
   <link href="assets/img/favicon.ico" rel="icon">
   <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
@@ -88,31 +99,30 @@
     </a>
     <a href="tel:+15075732516" class="btn-call d-md-none"><i class="bi bi-telephone-fill" aria-hidden="true"></i> Call</a>
 
-    <nav id="navmenu" class="navmenu ms-5">
-        <ul>
-          <li><a href="index.html#hero" class="active">Home</a></li>
-          <li><a href="index.html#about">About</a></li>
-          <li><a href="index.html#services">Services</a></li>
-          <li><a href="index.html#why-choose-us">Features</a></li>
-          <li><a href="brochure.html">Brochure</a></li>
-          <!-- <li class="dropdown"><a href="#"><span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-            <ul>
-              <li><a href="#">Dropdown 1</a></li>
-              <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
-                <ul>
-                  <li><a href="#">Deep Dropdown 1</a></li>
-                  <li><a href="#">Deep Dropdown 2</a></li>
-                  <li><a href="#">Deep Dropdown 3</a></li>
-                  <li><a href="#">Deep Dropdown 4</a></li>
-                  <li><a href="#">Deep Dropdown 5</a></li>
-                </ul>
-              </li>
-            </ul>
-          </li> -->
-          <li><a href="index.html#contact">Contact</a></li>
-        </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list" role="button" tabindex="0" aria-label="Open or close the menu" aria-expanded="false"></i>
-      </nav>
+    <nav id="navmenu" class="navmenu ms-5" aria-label="Main Navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown"><a href="index.html#about"><span>About</span> <i class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></i></a>
+          <ul>
+            <li><a href="index.html#about">Our Story</a></li>
+            <li><a href="index.html#why-choose-us">Why Choose Us</a></li>
+            <li><a href="index.html#faq">Common Questions</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="referrals.html">Referrals</a></li>
+        <li><a href="careers.html">Careers</a></li>
+        <li class="dropdown"><a href="guides.html" class="active"><span>Family Guides</span> <i class="bi bi-chevron-down toggle-dropdown" aria-hidden="true"></i></a>
+          <ul>
+            <li><a href="guides.html">All Guides</a></li>
+            <li><a href="guide-questions-to-ask-home-care-agency.html">Free Checklist</a></li>
+            <li><a href="brochure.html">Brochure</a></li>
+          </ul>
+        </li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul>
+      <i class="mobile-nav-toggle d-xl-none bi bi-list" role="button" tabindex="0" aria-label="Open or close the menu" aria-expanded="false"></i>
+    </nav>
 
       <a class="btn-assisted d-none d-md-flex" href="https://blossomhill.life/" target="_blank" rel="noopener">Assisted Living</a>
 
@@ -197,81 +207,52 @@
   </main>
 
   <!-- Footer Section -->
-  <footer id="footer" class="footer position-relative light-background">
+  <footer id="footer" class="footer site-footer light-background">
 
-    <div class="container footer-top">
-      <div class="row gy-4">
+    <div class="container">
+      <div class="footer-grid">
 
-        <!-- About & Contact -->
-        <div class="col-lg-4 col-md-6 footer-about">
-          <a href="index.html" class="logo d-flex align-items-center mb-3">
-            <img width="104" height="52" src="assets/img/careXlogo.png" alt="CAREx Nursing Agency – Skilled Nursing Services" style="height:50px; width:auto;" class="me-3">
-          </a>
-          <div class="footer-contact pt-3">
-            <p>6765 Buckingham Road</p>
-            <p>Woodbury, MN 55125</p>
-            <p class="mt-2"><strong>Phone:</strong> <a href="tel:+15075732516">+1 507-573-2516</a></p>
-            <p><strong>Email:</strong> <a href="mailto:carexna@outlook.com">carexna@outlook.com</a></p>
-          </div>
-          <!-- Optional social links
-          <div class="social-links d-flex mt-4">
-            <a href="#"><i class="bi bi-twitter"></i></a>
-            <a href="#"><i class="bi bi-facebook"></i></a>
-            <a href="#"><i class="bi bi-instagram"></i></a>
-            <a href="#"><i class="bi bi-linkedin"></i></a>
-          </div>
-          -->
+        <div class="footer-brand">
+          <a href="index.html"><img loading="lazy" width="500" height="249" src="assets/img/careX_trans-small.webp" alt="CAREx Nursing Agency home page"></a>
+          <p class="footer-tag">Your care, your way, always.</p>
+          <p><a class="footer-phone" href="tel:+15075732516">507-573-2516</a></p>
+          <p><a href="mailto:carexna@outlook.com">carexna@outlook.com</a></p>
+          <p>6765 Buckingham Road<br>Woodbury, MN 55125</p>
         </div>
 
-        <!-- Useful Links -->
-        <div class="col-lg-2 col-md-3 footer-links">
-          <h2 class="footer-heading">Useful Links</h2>
+        <nav aria-label="Footer: care">
+          <h2>Our Care</h2>
           <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="index.html#about">About us</a></li>
             <li><a href="index.html#services">Services</a></li>
-            <li><a href="#">Terms of service</a></li>
-            <li><a href="#">Privacy policy</a></li>
+            <li><a href="referrals.html">Make a referral</a></li>
+            <li><a href="careers.html">Careers</a></li>
+            <li><a href="index.html#contact">Contact us</a></li>
           </ul>
-        </div>
+        </nav>
 
-        <!-- Office Hours -->
-        <div class="col-lg-3 col-md-6 footer-hours">
-          <h2 class="footer-heading">Office Hours</h2>
+        <nav aria-label="Footer: families">
+          <h2>For Families</h2>
           <ul>
-            <li><strong>Monday:</strong> 9:00 AM – 5:00 PM</li>
-            <li><strong>Tuesday:</strong> 9:00 AM – 5:00 PM</li>
-            <li><strong>Wednesday:</strong> 9:00 AM – 5:00 PM</li>
-            <li><strong>Thursday:</strong> 9:00 AM – 5:00 PM</li>
-            <li><strong>Friday:</strong> 9:00 AM – 5:00 PM</li>
-            <li><strong>Saturday:</strong> Closed</li>
-            <li><strong>Sunday:</strong> Closed</li>
+            <li><a href="guides.html">Family guides</a></li>
+            <li><a href="guide-questions-to-ask-home-care-agency.html">Free checklist</a></li>
+            <li><a href="index.html#faq">Common questions</a></li>
+            <li><a href="brochure.html">Brochure</a></li>
           </ul>
-        </div>
+        </nav>
 
-        <!-- Optional Newsletter / Services Section -->
-        <!--
-        <div class="col-lg-4 col-md-12 footer-newsletter">
-          <h4>Our Newsletter</h4>
-          <p>Subscribe to our newsletter for latest news and updates.</p>
-          <form action="forms/newsletter.php" method="post" class="php-email-form">
-            <div class="newsletter-form">
-              <input type="email" name="email" placeholder="Your Email">
-              <input type="submit" value="Subscribe">
-            </div>
-            <div class="loading">Loading</div>
-            <div class="error-message"></div>
-            <div class="sent-message">Your subscription request has been sent. Thank you!</div>
-          </form>
+        <div>
+          <h2>Office Hours</h2>
+          <p><strong>Tuesday and Thursday</strong><br>8:00 AM to 5:00 PM</p>
+          <p><strong>Monday, Wednesday and Friday</strong><br>In the field / on call</p>
+          <p><strong>Saturday and Sunday</strong><br>Closed</p>
         </div>
-        -->
 
       </div>
-    </div>
 
-    <!-- Copyright -->
-    <div class="container text-center mt-4">
-      <p>© <span id="year"></span> <strong class="px-1 sitename">CAREx Nursing Agency LLC</strong> All Rights Reserved</p>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> CAREx Nursing Agency LLC. All rights reserved.</p>
+        <p><a href="privacy.html">Privacy policy</a></p>
+      </div>
     </div>
 
     <script>
@@ -289,6 +270,7 @@
 
   <!-- Main JS File -->
   <script defer src="assets/js/main.js"></script>
+  <script defer src="assets/js/helper.js"></script>
 
 </body>
 

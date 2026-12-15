@@ -1,29 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-
-  <!-- Homepage -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://carex.services/</loc>
-    <lastmod>2025-09-18</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>1.0</priority>
   </url>
-
-  <!-- Main Pages -->
   <url>
-    <loc>https://carex.services/brochure.html</loc>
-    <lastmod>2025-09-18</lastmod>
+    <loc>https://carex.services/referrals.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://carex.services/careers.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
-
-  <!-- PDF -->
+  <url>
+    <loc>https://carex.services/guides.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://carex.services/guide-paying-for-home-care-minnesota.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://carex.services/guide-nurse-or-home-health-aide.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://carex.services/guide-questions-to-ask-home-care-agency.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://carex.services/brochure.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.6</priority>
+  </url>
   <url>
     <loc>https://carex.services/assets/files/careX-brochure.pdf</loc>
-    <lastmod>2025-09-18</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.5</priority>
   </url>
-
+  <url>
+    <loc>https://carex.services/assets/files/Home-Care-Questions-Checklist.pdf</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://carex.services/privacy.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <priority>0.2</priority>
+  </url>
 </urlset>
