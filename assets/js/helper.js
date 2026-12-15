@@ -36,9 +36,33 @@
   const openBtn = document.createElement('button');
   openBtn.type = 'button';
   openBtn.className = 'helper-open';
-  openBtn.textContent = 'Questions? Ask us';
+  openBtn.setAttribute('aria-label', 'Questions? Ask us');
   openBtn.setAttribute('aria-haspopup', 'dialog');
+  openBtn.innerHTML = '<img src="assets/img/carex-icon.webp" width="44" height="44" alt=""><span>Questions? Ask us</span>';
   document.body.appendChild(openBtn);
+
+  /* Greeting bubble. Shows until it is closed or the chat is opened, once per visit. */
+  const page = location.pathname;
+  const hello = page.includes('careers') ? 'Hi! Want to work with us? Ask me a question.'
+    : page.includes('referrals') ? 'Hi! Referring someone? I can help you get started.'
+    : 'Hi! Need care at home? I can help you get started.';
+  const remember = () => { try { sessionStorage.setItem('carexHelperSeen', '1'); } catch (err) { /* storage unavailable */ } };
+  let seen = false;
+  try { seen = !!sessionStorage.getItem('carexHelperSeen'); } catch (err) { /* storage unavailable */ }
+  const bubble = document.createElement('div');
+  bubble.className = 'helper-hello';
+  bubble.hidden = true;
+  bubble.innerHTML = '<button type="button" class="hello-text"></button><button type="button" class="hello-close" aria-label="Close greeting">&times;</button>';
+  bubble.querySelector('.hello-text').textContent = hello;
+  document.body.appendChild(bubble);
+  bubble.querySelector('.hello-text').addEventListener('click', () => open());
+  bubble.querySelector('.hello-close').addEventListener('click', () => { bubble.hidden = true; seen = true; remember(); });
+
+  /* Keep the phone bar and chat button out of the way while someone is typing in a form */
+  document.addEventListener('focusin', (e) => {
+    document.body.classList.toggle('is-typing', e.target.matches('form input, form textarea, form select') && !e.target.closest('.helper'));
+  });
+  document.addEventListener('focusout', () => document.body.classList.remove('is-typing'));
 
   let box, log, input;
 
@@ -120,11 +144,14 @@
     picks();
   }
 
-  function open() {
+  function open(auto) {
     if (!box) build();
+    bubble.hidden = true;
+    seen = true;
+    remember();
     box.hidden = false;
     openBtn.hidden = true;
-    box.querySelector('.helper-close').focus();
+    if (auto !== true) box.querySelector('.helper-close').focus();
   }
 
   function close() {
@@ -133,5 +160,19 @@
     openBtn.focus({ preventScroll: true });
   }
 
-  openBtn.addEventListener('click', open);
+  openBtn.addEventListener('click', () => open());
+
+  if (!seen) {
+    setTimeout(() => { if (!seen) bubble.hidden = false; }, 1500);
+    /* On phones the greeting puts itself away, so it never sits over the page for long */
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      const putAway = () => { bubble.hidden = true; seen = true; remember(); };
+      setTimeout(putAway, 12000);
+      document.querySelectorAll('.phone-bar a').forEach((a) => a.addEventListener('click', putAway));
+    }
+    /* On computers only, the chat opens by itself once per visit */
+    if (window.matchMedia('(min-width: 1200px)').matches) {
+      setTimeout(() => { if (!seen && !document.body.classList.contains('is-typing')) open(true); }, 7000);
+    }
+  }
 })();
